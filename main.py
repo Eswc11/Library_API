@@ -1,17 +1,12 @@
-from book import Book
-from shelf import *
-book = Book('Title', 'Author')
-book_1 = Book('Чистый код', 'Дядя Боб', 2017)
-book_2 = Book('От 2 до 5', 'Корней Чуковский', 1958)
-book_3 = Book('Идеальный программист', 'Дядя Боб', 2018)
-book_4 = Book('Рецепты татарской кухни', date=2018)
-library = Library('Домашняя библиотека')
-library.add_book(book)
-library.add_book(book_1)
-library.add_book(book_2)
-library.add_book(book_3)
-library.add_book(book_4)
-print(library.name)
-library.list_books()
-library.delete_book(book_4)
-# library.list_books()
+from fastapi import FastAPI
+from src.api.routers import books, users
+
+app = FastAPI()
+app.include_router(books.router)
+app.include_router(users.router)
+@app.get("/")
+def root():
+    return {"message": "Library API"}
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("main:app", reload=True)
